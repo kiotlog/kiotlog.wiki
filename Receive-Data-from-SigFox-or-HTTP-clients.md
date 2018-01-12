@@ -1,3 +1,7 @@
+# Add HTTP Basic Authentication tokens to devices definition.
+
+TODO
+
 # Receive Data from SigFox
 
 ## Adding Custom Callback for Kiotlog HTTP Receiver <a name="sigfoxsetup"></a>
@@ -15,7 +19,11 @@
 with the *id* of your callback Device Type (you can retrieve it from _Information_ tab of _Device Type_ page).
 
 3. Set _Use HTTP Method_ to _POST_.
-4. Set _Content type_ to `application/json` and fill _Body_ with following JSON object:
+4. Add Authentication Headers
+
+TODO
+
+5. Set _Content type_ to `application/json` and fill _Body_ with following JSON object:
 
         {
             "app_id": "<devicetype id>",
@@ -56,4 +64,4 @@ with the *id* of your callback Device Type (you can retrieve it from _Informatio
 
 # Receive Data from a generic HTTP client
 
-Configure your HTTP client to `POST` a request to URL `http://<Server URL>/sigfox/<devicetype id>/devices/{device}/up` with `Content Type: application/json` using the same `JSON` body schema as previous SigFox Callback istructions.
+Configure your HTTP client to `POST` a request to URL `http://<Server URL>/sigfox/<devicetype id>/devices/{device}/up` with `Content Type: application/json` and authentication headers and `JSON` body as per previous SigFox Callback istructions.
