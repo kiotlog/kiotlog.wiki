@@ -1,4 +1,4 @@
-# Adding new SigFox Custom Callback for Kiotlog HttpReceiver <a name="sigfoxsetup"></a>
+# Adding Custom Callback for Kiotlog HttpReceiver <a name="sigfoxsetup"></a>
 
 1. Create a new Custom Callback and set following parameters:
 
