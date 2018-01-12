@@ -1,4 +1,6 @@
-# Adding Custom Callback for Kiotlog HttpReceiver <a name="sigfoxsetup"></a>
+# Receive Data from SigFox
+
+## Adding Custom Callback for Kiotlog HTTP Receiver <a name="sigfoxsetup"></a>
 
 1. Create a new Custom Callback and set following parameters:
 
@@ -9,7 +11,7 @@
 
     `http://<Server URL>/sigfox/<devicetype id>/devices/{device}/up`
 
-    replacing `<Server URL>` with the URL of your callback service and `<devicetype id>`
+    replacing `<Server URL>` with the URL of your Kiotlog instance hostname or public IP Address and `<devicetype id>`
 with the *id* of your callback Device Type (you can retrieve it from _Information_ tab of _Device Type_ page).
 
 3. Set _Use HTTP Method_ to _POST_.
@@ -35,7 +37,7 @@ with the *id* of your callback Device Type (you can retrieve it from _Informatio
 
     replacing `<devicetype id>` with the *id* of your callback Device Type (see above). Please, see [Minimal MANDATORY Body](#minimalbody) for alternative **minimal** bodies. 
 
-###  Minimal MANDATORY Body <a name="minimalbody"></a>
+##  Minimal MANDATORY Body <a name="minimalbody"></a>
 
 - With Timestamp from Database INSERT time.
 
@@ -51,4 +53,7 @@ with the *id* of your callback Device Type (you can retrieve it from _Informatio
                 "time": {time}
             }
         }
- 
+
+# Receive Data from a generic HTTP client
+
+Configure your HTTP client to `POST` a request to URL `http://<Server URL>/sigfox/<devicetype id>/devices/{device}/up` with `Content Type: application/json` using the same `JSON` body schema as previous SigFox Callback istructions.
